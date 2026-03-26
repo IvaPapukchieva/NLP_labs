@@ -1,117 +1,126 @@
-# NLP 2026 Labs Repository (Group 60)
+# NLP 2026 Labs - Group 60
 
-This repository contains the full notebook-based coursework for **NLP 2026**, including four labs, the final report, and the poster submission.
+Comprehensive repository for the NLP 2026 lab assignments, implemented as Jupyter notebooks.
+
+This project progresses from classical NLP pipelines (cleaning, tokenization, n-grams, sparse vectors) to modern transformer-based workflows (BERT representations and classification).
 
 ## Table of Contents
 
-1. [Project Overview](#project-overview)
+1. [Project Summary](#project-summary)
 2. [Team](#team)
-3. [Repository Structure](#repository-structure)
-4. [Lab-by-Lab Guide](#lab-by-lab-guide)
-5. [Tech Stack](#tech-stack)
-6. [Quick Start](#quick-start)
-7. [Running the Notebooks](#running-the-notebooks)
-8. [Datasets and Models Used](#datasets-and-models-used)
-9. [Reproducibility Notes](#reproducibility-notes)
+3. [Repository Contents](#repository-contents)
+4. [Lab Overview](#lab-overview)
+5. [Technical Stack](#technical-stack)
+6. [Environment Setup](#environment-setup)
+7. [How to Run](#how-to-run)
+8. [Datasets and Models](#datasets-and-models)
+9. [Reproducibility and Performance Notes](#reproducibility-and-performance-notes)
 10. [Troubleshooting](#troubleshooting)
-11. [Deliverables](#deliverables)
+11. [Git Workflow (Pull/Rebase/Push)](#git-workflow-pullrebasepush)
+12. [Deliverables](#deliverables)
 
-## Project Overview
+## Project Summary
 
-The project walks through a practical NLP progression:
+The notebooks cover an end-to-end NLP learning path:
 
-- text cleaning and tokenization,
-- vocabulary building and n-grams,
-- sparse retrieval (Bag-of-Words and TF-IDF),
-- sentence/word embedding-based retrieval,
-- traditional classifiers for text,
-- transformer-based representations with BERT,
-- comparison of baseline vs BERT-driven approaches.
+- text normalization and regex-based preprocessing,
+- tokenization and vocabulary building,
+- n-gram statistics and language modeling basics,
+- retrieval with Bag-of-Words and TF-IDF,
+- embedding-based semantic retrieval,
+- supervised text classification,
+- BERT tokenization, hidden states, and sentence representations,
+- baseline vs transformer-based model comparison.
 
-All work is implemented in Jupyter notebooks and designed to be run end-to-end.
+All labs are implemented directly in notebook format for transparency of code, outputs, figures, and written interpretation.
 
 ## Team
 
-- **Yan Radivilov**
-- **Iva Papukchieva** 
+- Yan Radivilov 
+- Iva Papukchieva 
 
-## Repository Structure
+## Repository Contents
 
-```text
-.
-├── lab1.ipynb
-├── lab2.ipynb
-├── lab3.ipynb
-├── lab4.ipynb
-├── Group 60 Report.pdf
-├── Poster_Group60.pdf
-└── README.md
-```
+| File | Description |
+|---|---|
+| `lab1.ipynb` | Lab 1: From Tokens to Language Models |
+| `lab2.ipynb` | Lab 2: Word Vectors and Information Retrieval |
+| `lab3.ipynb` | Lab 3: Classification and BERT |
+| `lab4.ipynb` | Lab 4: More BERT |
+| `poster_lab2.pdf` | Poster deliverable |
+| `report_lab4.pdf` | Report deliverable |
+| `README.md` | Project documentation |
 
-## Lab-by-Lab Guide
+## Lab Overview
 
-### Lab 1 - From Tokens to Language Models (`lab1.ipynb`)
+### Lab 1: From Tokens to Language Models (`lab1.ipynb`)
 
-Focus areas:
+Main focus:
 
-- dataset loading and preprocessing,
-- regex-based cleaning,
-- tokenization and vocabulary construction,
-- unigram/n-gram counting,
-- simple n-gram language modeling and generation.
+- preparing and inspecting a real NLP dataset,
+- implementing cleaning and tokenization pipelines,
+- constructing vocabularies,
+- counting unigrams and higher-order n-grams,
+- basic language-model style generation and analysis.
 
-Dataset used:
+Typical outcomes:
 
-- `tweet_eval` (emoji configuration)
+- token distributions,
+- common vs rare token pairs,
+- understanding of how preprocessing impacts downstream modeling.
 
-### Lab 2 - Word Vectors and Information Retrieval (`lab2.ipynb`)
+### Lab 2: Word Vectors and Information Retrieval (`lab2.ipynb`)
 
-Focus areas:
+Main focus:
 
-- query-answer retrieval setup,
-- answer extraction and indexing,
-- Bag-of-Words retrieval,
-- TF-IDF retrieval,
-- word/sentence embedding approaches,
-- retrieval evaluation (including recall-oriented analysis).
+- building a retrieval pipeline from query to relevant answer text,
+- answer extraction and mapping/indexing,
+- sparse retrieval baselines (Bag-of-Words, TF-IDF),
+- dense/semantic retrieval using embeddings,
+- retrieval evaluation and qualitative error analysis.
 
-Dataset used:
+Typical outcomes:
 
-- `sentence-transformers/trivia-qa`
+- ranked retrieval outputs,
+- metric-based comparison across retrieval methods,
+- practical understanding of lexical vs semantic matching tradeoffs.
 
-### Lab 3 - Classification and BERT (`lab3.ipynb`)
+### Lab 3: Classification and BERT (`lab3.ipynb`)
 
-Focus areas:
+Main focus:
 
-- sentiment classification pipeline,
-- hand-crafted feature engineering,
-- Bag-of-Words features,
-- model comparisons (Logistic Regression, SVM, Random Forest),
-- BERT tokenizer/model inspection and embedding-based classification.
+- sentiment classification on movie reviews,
+- hand-crafted feature engineering and iterative feature refinement,
+- Bag-of-Words feature construction,
+- classifier comparison (Logistic Regression, Linear SVM, Random Forest),
+- transition to BERT-based text representations for classification.
 
-Dataset and model used:
+Typical outcomes:
 
-- `stanfordnlp/imdb`
-- `google-bert/bert-base-cased`
+- baseline and improved classification metrics,
+- clear comparison of feature families and model classes,
+- practical experience integrating transformer embeddings into classical ML.
 
-### Lab 4 - More BERT (`lab4.ipynb`)
+### Lab 4: More BERT (`lab4.ipynb`)
 
-Focus areas:
+Main focus:
 
-- analyzing hidden-state behavior across BERT layers,
+- deeper investigation of BERT internals and hidden states,
 - sentence representation strategies (`[CLS]` vs token averaging),
-- baseline-vs-BERT comparison for NLI-style classification,
-- classifier benchmarking and layer-wise experiments.
+- layer-wise representation experiments,
+- baseline vs BERT evaluation for NLI-style classification.
 
-Dataset and model used:
+Typical outcomes:
 
-- `nyu-mll/glue` (`mnli` split configuration)
-- `google-bert/bert-base-uncased`
+- interpretation of representation quality across layers,
+- benchmark comparisons between sparse and transformer-based methods,
+- stronger intuition for where BERT gains come from in practice.
 
-## Tech Stack
+## Technical Stack
 
-Core Python libraries used across notebooks:
+Core libraries used in the notebooks:
 
+- Python, Jupyter
 - `numpy`, `pandas`, `scipy`
 - `matplotlib`, `seaborn`
 - `scikit-learn`
@@ -119,91 +128,133 @@ Core Python libraries used across notebooks:
 - `transformers` (Hugging Face)
 - `torch`
 - `tqdm`
-- Jupyter (`notebook`/`jupyterlab`)
 
-## Quick Start
+## Environment Setup
 
-### 1. Create and activate a virtual environment
+Recommended: Python `3.8+` in a dedicated virtual environment.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install jupyterlab numpy pandas scipy scikit-learn matplotlib seaborn tqdm datasets transformers torch
 ```
 
-### 2. Install dependencies
+If you prefer classic Notebook instead of JupyterLab:
 
 ```bash
-pip install --upgrade pip
-pip install jupyterlab numpy pandas scipy scikit-learn matplotlib seaborn tqdm datasets transformers torch
+python -m pip install notebook
 ```
 
-### 3. Start Jupyter
+## How to Run
+
+Start Jupyter:
 
 ```bash
 jupyter lab
 ```
 
-## Running the Notebooks
-
-Recommended order:
+Recommended execution order:
 
 1. `lab1.ipynb`
 2. `lab2.ipynb`
 3. `lab3.ipynb`
 4. `lab4.ipynb`
 
-Execution tips:
+Execution guidance:
 
-- Run each notebook from top to bottom on a clean kernel.
-- Labs 3 and 4 are heavier; GPU acceleration helps significantly.
-- Expect first runs to take longer due to model/dataset downloads.
+- run each notebook from top to bottom on a fresh kernel,
+- avoid skipping setup/import cells,
+- for fair metric comparison, keep preprocessing and split logic unchanged,
+- re-run full notebooks after major edits to ensure outputs are consistent.
 
-## Datasets and Models Used
+## Datasets and Models
 
-The notebooks download data/models from Hugging Face during execution.
+Referenced directly in the notebooks:
 
 - Datasets:
-  - `tweet_eval` (`emoji`)
-  - `sentence-transformers/trivia-qa`
-  - `stanfordnlp/imdb`
-  - `nyu-mll/glue` (`mnli`)
-- Models:
-  - `google-bert/bert-base-cased`
-  - `google-bert/bert-base-uncased`
+  - `tweet_eval` (Lab 1)
+  - `sentence-transformers/trivia-qa` (Lab 2)
+  - `stanfordnlp/imdb` (Lab 3)
+  - `nyu-mll/glue` with `mnli` configuration (Lab 4)
+- Transformer model checkpoints:
+  - `google-bert/bert-base-cased` (Lab 3)
+  - `google-bert/bert-base-uncased` (Lab 4)
 
-Internet access is required for these downloads.
+Notes:
 
-## Reproducibility Notes
+- internet access is required for first-time dataset/model downloads,
+- cached downloads make subsequent runs much faster.
 
-- The notebooks were authored around Python 3.8 environments; Python 3.8+ is recommended.
-- Some outcomes (especially model training/evaluation) can vary slightly by:
-  - random initialization,
-  - package versions,
+## Reproducibility and Performance Notes
+
+- Notebooks were authored around Python 3.8 kernels.
+- Small metric differences may appear due to:
+  - randomization in data splitting/training,
+  - package version differences,
   - hardware backend (CPU vs GPU).
-- For clean comparisons, rerun notebooks from a fresh kernel and keep dependency versions stable.
+- Labs 3 and 4 are heavier; GPU is strongly recommended for faster turnaround.
+- For best reproducibility:
+  - use a clean environment,
+  - pin package versions if preparing final reports,
+  - rerun full notebooks before submission/export.
 
 ## Troubleshooting
 
-### Download/authentication issues (Hugging Face)
+### 1. Push rejected (`non-fast-forward`)
 
-- Public datasets/models should usually download without login.
-- If access errors appear, retry or authenticate via Hugging Face CLI in your environment.
+Your local branch is behind remote. Use:
 
-### Slow execution
+```bash
+git pull --rebase origin main
+git push origin main
+```
 
-- Use GPU when available (especially for Labs 3 and 4).
-- Reduce batch sizes if memory becomes constrained.
+If conflicts appear:
 
-### Kernel mismatch warning in `lab4.ipynb`
+```bash
+git status
+# resolve files
+git add <resolved-files>
+git rebase --continue
+git push origin main
+```
 
-- Notebook metadata may show an older Python tag.
-- Use a **Python 3** Jupyter kernel when running the notebook.
+### 2. Hugging Face download/auth issues
+
+- retry with stable internet,
+- ensure no local firewall/proxy blocks,
+- authenticate with Hugging Face CLI if needed for specific assets.
+
+### 3. Notebook kernel warnings
+
+- choose a Python 3 kernel in Jupyter,
+- verify the selected kernel matches your virtual environment.
+
+### 4. Slow notebook execution
+
+- use GPU for transformer-heavy sections,
+- reduce batch size if memory is constrained,
+- avoid re-running expensive cells unless inputs changed.
+
+## Git Workflow (Pull/Rebase/Push)
+
+Suggested daily workflow to avoid push errors:
+
+```bash
+git add .
+git commit -m "Describe your change"
+git pull --rebase origin main
+git push origin main
+```
+
+This keeps your branch linear and minimizes merge commits in collaborative work.
 
 ## Deliverables
 
-Final deliverables in this repo:
+Current submission artifacts in this repository:
 
-- `Group 60 Report.pdf`
-- `Poster_Group60.pdf`
+- `poster_lab2.pdf`
+- `report_lab4.pdf`
 
-Notebook files contain the full implementation details, intermediate outputs, figures, and analysis.
+The notebooks (`lab1.ipynb` to `lab4.ipynb`) contain the full code, intermediate outputs, and analysis narrative for the labs.
