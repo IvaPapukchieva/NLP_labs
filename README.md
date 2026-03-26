@@ -32,8 +32,8 @@ All work is implemented in Jupyter notebooks and designed to be run end-to-end.
 
 ## Team
 
-- **Yan Radivilov** (`i6314859`)
-- **Iva Papukchieva** (`i6398036`)
+- **Yan Radivilov**
+- **Iva Papukchieva** 
 
 ## Repository Structure
 
